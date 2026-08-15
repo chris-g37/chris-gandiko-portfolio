@@ -1,37 +1,42 @@
 # Chris Gandiko — Portfolio
 
 A one-page portfolio site for Chris Gandiko, a small AI-powered studio building
-software, websites, brands, and automations. Static HTML/CSS/JS — no build step,
-no framework, no dependencies.
+software, websites, brands, and automations. Built with [Astro](https://astro.build) —
+hand-written CSS, no UI framework.
 
 ## Structure
 
 ```
 .
-├── index.html              # the whole page
-├── assets/
-│   ├── css/styles.css      # all styling + design tokens
-│   ├── js/main.js          # scroll-spy nav + contact form
-│   └── images/             # site images (see assets/images/README.md)
+├── src/
+│   ├── layouts/BaseLayout.astro   # <head>, fonts, meta tags
+│   ├── components/                # Nav, Hero, Services, Work, DesignGallery,
+│   │                               # About, Contact, Footer
+│   ├── pages/index.astro          # assembles the page
+│   ├── styles/global.css          # all styling + design tokens
+│   ├── scripts/main.js            # scroll-spy nav + contact form
+│   └── assets/images/             # site images (see assets/images/README.md)
 ├── vercel.json             # Vercel config (clean URLs, asset caching)
+├── astro.config.mjs
 ├── .gitignore
 └── README.md
 ```
 
 ## Run locally
 
-It's a static site, so just open `index.html` in a browser. For a closer match
-to production (so relative paths and `fetch` behave), serve it:
-
 ```bash
-# Python (any OS with Python 3)
-python -m http.server 5173
-
-# or Node
-npx serve .
+npm install
+npm run dev
 ```
 
-Then visit <http://localhost:5173>.
+Then visit <http://localhost:4321>.
+
+To produce a production build:
+
+```bash
+npm run build
+npm run preview
+```
 
 ## Before you deploy
 
@@ -61,8 +66,8 @@ git push -u origin main
 ```
 
 Then on [vercel.com](https://vercel.com): **New Project → Import** this repo.
-Framework preset: **Other**. Build command: *none*. Output directory: leave as
-the root. Deploy. Every push to `main` redeploys automatically.
+Framework preset: **Astro** (auto-detected). Deploy. Every push to `main`
+redeploys automatically.
 
 ### Option B — Vercel CLI
 

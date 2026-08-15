@@ -51,6 +51,11 @@ input, textarea, button { font-family: inherit; }
   white-space: nowrap; border: 0;
 }
 
+/* Author `display` rules (e.g. .form { display: flex }) otherwise beat the
+   browser's own [hidden] rule regardless of specificity, so elements toggled
+   via the `hidden` attribute never actually disappear. */
+[hidden] { display: none !important; }
+
 /* Layout helpers */
 .container {
   max-width: var(--max);

@@ -1,0 +1,28 @@
+---
+import { Image } from "astro:assets";
+import headshotImg from "../assets/images/headshot.webp";
+---
+
+<section id="about" class="section section--bordered">
+  <div class="container">
+    <div class="about__grid">
+      <div class="about__photo">
+        <Image src={headshotImg} alt="Chris Gandiko" loading="lazy" />
+      </div>
+      <div>
+        <p class="eyebrow">About</p>
+        <h2 class="section__title">The story so far.</h2>
+        <p class="about__text">I'm Chris Gandiko — a builder and problem-solver based in Zimbabwe who works the way I learn best: by doing.</p>
+        <p class="about__text">I find the friction in how people and businesses operate, then I build the fix. Sometimes that's a custom web tool or an automated workflow; other times, it's a brand identity that finally looks the part. Curious Dictionary, my first major build, started as a small annoyance: looking up a word shouldn't mean leaving the page. So I built a browser extension that solves it.</p>
+        <p class="about__text">Today, what started as freelance has grown into a small, AI-powered studio — me, paired with a growing AI toolkit that lets us move fast and keep projects affordable without cutting corners. From a one-off task to a full digital launch, we take it from idea to done.</p>
+        <p class="about__text">Open for work. If you've got something worth solving, let's talk.</p>
+        <div class="about__cta">
+          <a href="#contact" class="btn btn--primary btn--sm">
+            <span class="dot dot--light"></span>
+            Open for work
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,32 @@
+---
+import { Image } from "astro:assets";
+import curiousDictionaryImg from "../assets/images/curious-dictionary.webp";
+import DesignGallery from "./DesignGallery.astro";
+---
+
+<section id="work" class="section">
+  <div class="container">
+    <p class="eyebrow">Selected work</p>
+    <h2 class="section__title">Problems, solved.</h2>
+
+    <!-- PROJECT 01 -->
+    <div class="project">
+      <div class="project__media">
+        <Image src={curiousDictionaryImg} alt="Curious Dictionary — browser extension defining a word inline on an article" loading="lazy" />
+      </div>
+      <div class="project__body">
+        <span class="project__num">01</span>
+        <h3 class="project__title">Curious Dictionary</h3>
+        <p class="project__meta">Browser extension · JavaScript · Merriam-Webster API</p>
+        <p class="project__desc">Every time you open a new tab to check a definition, you lose your flow. Curious Dictionary fixes that. It's a seamless browser extension that defines any word directly on your current page. No app switching, no lost tabs. Hit the floating button, get your meaning inline, and keep reading. Built to solve a real, everyday bottleneck — because the best tools just get out of your way.</p>
+        <div class="project__links">
+          <a href="https://github.com/chris-g37/curious-dictionary" target="_blank" rel="noopener" class="link link--accent">Try it ↗</a>
+          <a href="https://github.com/chris-g37/curious-dictionary" target="_blank" rel="noopener" class="link">View on GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <DesignGallery />
+
+  </div>
+</section>

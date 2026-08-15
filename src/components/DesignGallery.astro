@@ -1,0 +1,38 @@
+---
+import { Image } from "astro:assets";
+import pickslageImg from "../assets/images/pickslage-engineering.webp";
+import rbcImg from "../assets/images/rbc-sunday-service.webp";
+import houseOfPrayerImg from "../assets/images/house-of-prayer.webp";
+---
+
+<div class="gallery">
+  <p class="eyebrow">Brand &amp; visual work</p>
+  <h3 class="gallery__title">A few things we've designed</h3>
+  <div class="gallery__grid">
+
+    <figure class="gallery__item">
+      <div class="gallery__media"><Image src={pickslageImg} alt="Pickslage Engineering logo mounted on a concrete wall" loading="lazy" /></div>
+      <figcaption class="gallery__caption">
+        <p class="gallery__name">Pickslage Engineering</p>
+        <p class="gallery__text">Brand identity for a precision engineering firm. Logo mark built around interlocking geometry — communicating accuracy, structure, and industrial confidence.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="gallery__item">
+      <div class="gallery__media"><Image src={rbcImg} alt="RBC Sunday Service flyer in a black frame" loading="lazy" /></div>
+      <figcaption class="gallery__caption">
+        <p class="gallery__name">Redemption Blessings Channel</p>
+        <p class="gallery__text">Event promotion for Redemption Blessings Channel. A bold, image-led flyer designed to stop the scroll and drive attendance.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="gallery__item">
+      <div class="gallery__media"><Image src={houseOfPrayerImg} alt="House of Prayer revival campaign flyer shown on a phone" loading="lazy" /></div>
+      <figcaption class="gallery__caption">
+        <p class="gallery__name">The House of Prayer Group</p>
+        <p class="gallery__text">Multi-speaker revival campaign for The House of Prayer Group. Dramatic poster balancing five portraits, scripture references, and a strong typographic hierarchy.</p>
+      </figcaption>
+    </figure>
+
+  </div>
+</div>

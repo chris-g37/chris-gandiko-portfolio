@@ -18,3 +18,8 @@ desktop.ini
 *.log
 .env
 .env.local
+
+# Astro / Node
+dist/
+.astro/
+node_modules/
