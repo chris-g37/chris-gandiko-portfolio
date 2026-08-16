@@ -1,16 +1,31 @@
 ---
+// Gallery cards share the Work section's .spotlight cursor-glow (see
+// ProjectCard.astro for the source/attribution note) via the
+// .spotlight--gallery variant defined in global.css, plus a gentle .tilt
+// hover response borrowed from the Services bento treatment (chrisg-toolkit
+// sections/rb-magic-bento) — see the "Design gallery: gentle tilt" comment
+// in src/scripts/main.js for why it's split out from the full bento-card
+// glow+tilt combo used in Services. Deliberately kept to an even 3-up grid
+// (not bento's asymmetric spans): with only three images, giving one of
+// them a full-width span left it looking stretched and empty rather than
+// composed, so the layout here stays equal-width, side by side.
+//
+// .gallery itself gets .reveal too (independent of the parent #work
+// section's own .reveal — see the .reveal comment in global.css) so it
+// settles in on its own as the user scrolls further down, then its three
+// cards stagger in behind it via [data-reveal-stagger].
 import { Image } from "astro:assets";
 import pickslageImg from "../assets/images/pickslage-engineering.webp";
 import rbcImg from "../assets/images/rbc-sunday-service.webp";
 import houseOfPrayerImg from "../assets/images/house-of-prayer.webp";
 ---
 
-<div class="gallery">
+<div class="gallery reveal">
   <p class="eyebrow">Brand &amp; visual work</p>
   <h3 class="gallery__title">A few things we've designed</h3>
-  <div class="gallery__grid">
+  <div class="gallery__grid" data-reveal-stagger>
 
-    <figure class="gallery__item">
+    <figure class="gallery__item spotlight spotlight--gallery tilt reveal">
       <div class="gallery__media"><Image src={pickslageImg} alt="Pickslage Engineering logo mounted on a concrete wall" loading="lazy" /></div>
       <figcaption class="gallery__caption">
         <p class="gallery__name">Pickslage Engineering</p>
@@ -18,7 +33,7 @@ import houseOfPrayerImg from "../assets/images/house-of-prayer.webp";
       </figcaption>
     </figure>
 
-    <figure class="gallery__item">
+    <figure class="gallery__item spotlight spotlight--gallery tilt reveal">
       <div class="gallery__media"><Image src={rbcImg} alt="RBC Sunday Service flyer in a black frame" loading="lazy" /></div>
       <figcaption class="gallery__caption">
         <p class="gallery__name">Redemption Blessings Channel</p>
@@ -26,11 +41,11 @@ import houseOfPrayerImg from "../assets/images/house-of-prayer.webp";
       </figcaption>
     </figure>
 
-    <figure class="gallery__item">
+    <figure class="gallery__item spotlight spotlight--gallery tilt reveal">
       <div class="gallery__media"><Image src={houseOfPrayerImg} alt="House of Prayer revival campaign flyer shown on a phone" loading="lazy" /></div>
       <figcaption class="gallery__caption">
-        <p class="gallery__name">The House of Prayer Group</p>
-        <p class="gallery__text">Multi-speaker revival campaign for The House of Prayer Group. Dramatic poster balancing five portraits, scripture references, and a strong typographic hierarchy.</p>
+        <p class="gallery__name">The House of Prayer</p>
+        <p class="gallery__text">Multi-speaker revival campaign for The House of Prayer. Dramatic poster balancing five portraits, scripture references, and a strong typographic hierarchy.</p>
       </figcaption>
     </figure>
 

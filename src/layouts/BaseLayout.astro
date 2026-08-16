@@ -19,9 +19,38 @@ const {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
+    <!-- Theme resolution, deliberately FIRST and deliberately blocking.
+         This is the one script that must not be deferred: it sets
+         [data-theme] on <html> before the browser paints anything, which is
+         what prevents a dark-mode visitor seeing a white flash. A stored
+         choice always wins; otherwise we follow prefers-color-scheme.
+         Wrapped in try/catch because localStorage throws outright in some
+         privacy modes — falling back to the system preference (and then
+         light) keeps the site usable rather than dying on the first line. -->
+    <script is:inline>
+      (function () {
+        var theme = "light";
+        try {
+          var stored = localStorage.getItem("theme");
+          if (stored === "light" || stored === "dark") {
+            theme = stored;
+          } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+            theme = "dark";
+          }
+        } catch (e) {
+          try {
+            theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          } catch (e2) { /* leave as light */ }
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content="Chris Gandiko" />
+    <!-- Kept in sync with the active theme by main.js; the value here is
+         the light default for first paint / no-JS. -->
     <meta name="theme-color" content="#FAF6EF" />
 
     <!-- Open Graph / social sharing -->
@@ -35,19 +64,29 @@ const {
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@CGandiko" />
 
-    <!-- Favicon: the coffee-dot mark -->
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23FAF6EF'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%236F4E37'/%3E%3C/svg%3E"
-    />
+    <!-- Favicon: the CG monogram mark, set in Fraunces -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/favicon-16x16.png" sizes="16x16" type="image/png" />
+    <link rel="icon" href="/favicon-192x192.png" sizes="192x192" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..900&family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+
+    <!-- .reveal (see global.css) starts hidden and is only ever revealed by
+         the IntersectionObserver in main.js — with JS disabled outright
+         (not just reduced motion, which is handled in CSS already) nothing
+         would ever add .is-visible, so this is the no-JS half of the same
+         "never permanently invisible" guarantee. -->
+    <noscript>
+      <style>.reveal { opacity: 1 !important; transform: none !important; }</style>
+    </noscript>
   </head>
   <body>
     <slot />
