@@ -19,13 +19,11 @@ export const cityLedger = {
     "It isn't tied to one client. The system was designed to support this kind of work across property portfolios and future Fetchmate engagements.",
   ],
   scaleLine:
-    "The workflow currently covers a mixed commercial and residential portfolio of nine Johannesburg properties, with 836 utility accounts and monthly batches exceeding 800 invoices.",
-  outcome: "A manual capture process became a review-led workflow.",
+    "The workflow currently covers a mixed commercial and residential portfolio of nine Johannesburg properties, with 836 utility accounts and monthly batches exceeding 800 invoices. What used to be a long stretch of manual hours keying details out of individual PDFs is now automated — turning capture time into review time, and freeing the team to act on the data rather than type it.",
   stats: [
     { value: "800+", label: "Invoice PDFs per monthly batch" },
     { value: "836", label: "Utility accounts in the registry" },
     { value: "9", label: "Properties" },
-    { value: "2", label: "Reconciled Excel outputs" },
   ],
   capabilities: [
     "Printed-total validation to the cent",
