@@ -427,6 +427,63 @@
     });
   }
 
+  /* ---- Visual Work lightbox ----
+     Opens a full-viewport dialog with the clicked image at a comfortable
+     size plus its caption. Kept in plain vanilla — no dialog polyfill, no
+     library — because the interaction is small and deterministic:
+       - open  → populate <img>/caption from the trigger's data-* attrs,
+                 unhide the mount, prevent body scroll, focus the close
+                 button so keyboard users land somewhere sensible.
+       - close → reverse the above and return focus to the trigger.
+       - Escape and clicks on the scrim also close, matching what people
+         reflexively try. Everything gates on the elements existing so
+         removing the lightbox from a future page doesn't error. */
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-image');
+  const lightboxName = document.getElementById('lightbox-name');
+  const lightboxText = document.getElementById('lightbox-text');
+  const lightboxTriggers = document.querySelectorAll('[data-lightbox-trigger]');
+
+  if (lightbox && lightboxImg && lightboxName && lightboxText && lightboxTriggers.length) {
+    let lastTrigger = null;
+
+    const openLightbox = (trigger) => {
+      lastTrigger = trigger;
+      lightboxImg.src = trigger.dataset.lightboxSrc || '';
+      lightboxImg.alt = trigger.dataset.lightboxAlt || '';
+      lightboxName.textContent = trigger.dataset.lightboxName || '';
+      lightboxText.textContent = trigger.dataset.lightboxText || '';
+      lightbox.hidden = false;
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      const closeBtn = lightbox.querySelector('.lightbox__close');
+      if (closeBtn) closeBtn.focus();
+    };
+
+    const closeLightbox = () => {
+      lightbox.hidden = true;
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      lightboxImg.src = '';
+      if (lastTrigger) {
+        lastTrigger.focus();
+        lastTrigger = null;
+      }
+    };
+
+    lightboxTriggers.forEach((trigger) => {
+      trigger.addEventListener('click', () => openLightbox(trigger));
+    });
+
+    lightbox.querySelectorAll('[data-lightbox-close]').forEach((el) => {
+      el.addEventListener('click', closeLightbox);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !lightbox.hidden) closeLightbox();
+    });
+  }
+
   /* ---- Scroll reveal: fade + rise, once per element ----
      Adapted from react-bits "FadeContent" (chrisg-toolkit
      ui-elements/rb-fade-content) — the fade+rise/trigger-once idea only;

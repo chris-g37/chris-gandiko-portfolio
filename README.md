@@ -1,24 +1,27 @@
 # Chris Gandiko — Portfolio
 
-A one-page portfolio site for Chris Gandiko, a small AI-powered studio building
-software, websites, brands, and automations. Built with [Astro](https://astro.build) —
-hand-written CSS, no UI framework.
+Personal portfolio site for Chris Gandiko: builder, designer, problem-solver,
+and founder of Fetchmate Chief Technologies. Built with
+[Astro](https://astro.build) — hand-written CSS, no UI framework, a single
+React island for the hero click-spark effect.
 
 ## Structure
 
 ```
 .
 ├── src/
-│   ├── layouts/BaseLayout.astro   # <head>, fonts, meta tags
-│   ├── components/                # Nav, Hero, Services, Work, DesignGallery,
-│   │                               # About, Contact, Footer
+│   ├── layouts/BaseLayout.astro   # <head>, fonts, meta tags, OG
+│   ├── components/                # Nav, Hero, SelectedWork, VisualWork,
+│   │   │                           # WhatIDo, About, Contact, Footer
+│   │   └── projects/              # CityLedger, CuriousDictionary, SixtyMD
+│   ├── content/projects.js        # editable project metadata
 │   ├── pages/index.astro          # assembles the page
 │   ├── styles/global.css          # all styling + design tokens
-│   ├── scripts/main.js            # scroll-spy nav + contact form
-│   └── assets/images/             # site images (see assets/images/README.md)
-├── vercel.json             # Vercel config (clean URLs, asset caching)
+│   ├── scripts/main.js            # nav, theme, form, motion, lightbox
+│   ├── assets/images/             # portrait + visual-work pieces
+│   └── components/react/          # ClickSparkHero (hero-only React island)
+├── vercel.json                    # clean URLs, asset caching
 ├── astro.config.mjs
-├── .gitignore
 └── README.md
 ```
 
@@ -38,49 +41,32 @@ npm run build
 npm run preview
 ```
 
-## Before you deploy
+## Editing content
 
-1. **Add the images.** Drop the 5 PNGs into `assets/images/` using the exact
-   filenames listed in [`assets/images/README.md`](assets/images/README.md).
+- **Project copy** — `src/content/projects.js` holds the editable metadata
+  for CityLedger, Curious Dictionary and 60MD. Each bespoke project
+  component under `src/components/projects/` imports its own record.
+- **Copy elsewhere** — hero, capabilities, about, contact, footer are all
+  in their component files under `src/components/`.
+- **Images** — drop new files into `src/assets/images/`, then import them
+  from the appropriate component. Naming is case-sensitive on Linux hosts.
 
-2. **Wire up the contact form.** The form posts to
-   [Web3Forms](https://web3forms.com) (free, no account dashboard needed):
-   - Go to <https://web3forms.com>, enter your email, and get an **access key**.
-   - In `index.html`, find `YOUR_WEB3FORMS_ACCESS_KEY` and replace it with your key.
-   - Submissions then arrive in your inbox. Until you do this, the form will show
-     an error on submit.
+## Contact form
 
-   The WhatsApp, Email (`cgandiko@gmail.com`), and X buttons work without any setup.
+Submissions go to [Web3Forms](https://web3forms.com); the access key lives
+in `src/components/Contact.astro`. The WhatsApp, email and X links work
+without any setup.
 
-## Deploy to Vercel
+## Deploy
 
-### Option A — GitHub + Vercel dashboard (recommended)
+The site is set up for Vercel (framework preset: Astro). Every push to
+`main` redeploys automatically.
 
-```bash
-git init
-git add .
-git commit -m "Initial portfolio site"
-git branch -M main
-git remote add origin https://github.com/chris-g37/<repo-name>.git
-git push -u origin main
-```
+## Design language
 
-Then on [vercel.com](https://vercel.com): **New Project → Import** this repo.
-Framework preset: **Astro** (auto-detected). Deploy. Every push to `main`
-redeploys automatically.
-
-### Option B — Vercel CLI
-
-```bash
-npm i -g vercel
-vercel        # preview deploy
-vercel --prod # production deploy
-```
-
-## Notes
-
-- Converted from a Claude Design `.dc.html` export. The proprietary runtime
-  (`support.js`, `<x-dc>`, `<sc-if>`, `{{ }}` bindings) was replaced with plain
-  HTML, a real stylesheet, and ~60 lines of vanilla JS.
-- Colours, fonts, and copy follow the original brand brief: Fraunces + Inter,
-  cream/sand/coffee/terracotta palette.
+- Fraunces (display) + Inter (UI).
+- Cream / sand / coffee / terracotta palette, with a full dark theme
+  driven by CSS custom-property swaps on `[data-theme="dark"]`.
+- Motion primitives — proximity-weight hero title, spotlight cards, bento
+  tilt, click-spark, reveal-on-scroll, word-rotate, shine glow-border —
+  are all gated on reduced-motion and pointer type.

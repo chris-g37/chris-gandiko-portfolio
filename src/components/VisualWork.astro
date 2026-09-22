@@ -1,0 +1,99 @@
+---
+// Visual Work — curated gallery of design, campaign and social work.
+//
+// Architected to support ~6-8 pieces at varying aspect ratios rather than
+// pretending every graphic is a full case study. The grid is masonry-ish
+// via column-count so tall and wide pieces flow together without
+// stretching. Each item is a <button> that opens a lightbox (main.js
+// wires the open/close, keyboard and focus handling — see the "Visual
+// Work lightbox" block there).
+//
+// Phase 1 keeps the three existing pieces as placeholders; new stronger
+// work replaces them in Phase 2. Grid degrades to a single column below
+// 640px with each item shown at its natural aspect ratio (no cropping),
+// which is why the media isn't forced to a fixed height.
+import { Image } from "astro:assets";
+import pickslageImg from "../assets/images/pickslage-engineering.webp";
+import houseOfPrayerImg from "../assets/images/house-of-prayer.webp";
+import confidentLadiesImg from "../assets/images/confident-ladies.jpg";
+import rbcBirthdayImg from "../assets/images/rbc-happy-birthday.webp";
+
+const items = [
+  {
+    src: rbcBirthdayImg,
+    alt: "Redemption Blessings Channel birthday tribute flyer for James Grand on a marble surface with gold accents",
+    name: "Redemption Blessings Channel",
+    text: "Birthday tribute for James Grand (Man of God — RBC). Editorial layout with a gold field, foil-style typography and a cropped portrait.",
+  },
+  {
+    src: houseOfPrayerImg,
+    alt: "House of Prayer revival campaign flyer shown on a phone",
+    name: "The House of Prayer",
+    text: "Multi-speaker revival campaign. Poster balancing five portraits, scripture references and strong typographic hierarchy.",
+  },
+  {
+    src: confidentLadiesImg,
+    alt: "The Confident Ladies event flyer for Breakthrough Family Worship Center, standing on a stone plinth",
+    name: "The Confident Ladies",
+    text: "Event poster for a ladies' fitness and fellowship afternoon. Split colour blocks, brush display type and clear at-a-glance details.",
+  },
+  {
+    src: pickslageImg,
+    alt: "Pickslage Engineering logo mounted on a concrete wall",
+    name: "Pickslage Engineering",
+    text: "Brand identity for a precision engineering firm. Logo mark built around interlocking geometry.",
+  },
+];
+---
+
+<section id="visual-work" class="section section--bordered reveal">
+  <div class="container">
+    <p class="eyebrow">Visual work</p>
+    <h2 class="section__title">Visual work.</h2>
+    <p class="section__lead">A selection of design, campaign and social work.</p>
+
+    <div class="visual-grid" data-reveal-stagger>
+      {items.map((item, i) => (
+        <button
+          type="button"
+          class="visual-item spotlight spotlight--gallery tilt reveal"
+          data-lightbox-trigger
+          data-lightbox-src={item.src.src}
+          data-lightbox-alt={item.alt}
+          data-lightbox-name={item.name}
+          data-lightbox-text={item.text}
+          aria-label={`Open ${item.name} in lightbox`}
+        >
+          <div class="visual-item__media">
+            <Image src={item.src} alt={item.alt} loading="lazy" />
+          </div>
+          <figcaption class="visual-item__caption">
+            <p class="visual-item__name">{item.name}</p>
+            <p class="visual-item__text">{item.text}</p>
+          </figcaption>
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <!-- Lightbox mount — hidden by default. main.js populates and toggles.
+       Kept in the section's own root so aria-relationships stay local. -->
+  <div id="lightbox" class="lightbox" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="lightbox-name">
+    <div class="lightbox__scrim" data-lightbox-close></div>
+    <div class="lightbox__panel" role="document">
+      <button type="button" class="lightbox__close" data-lightbox-close aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+      <div class="lightbox__media">
+        <img id="lightbox-image" src="" alt="" />
+      </div>
+      <div class="lightbox__caption">
+        <p class="lightbox__name" id="lightbox-name"></p>
+        <p class="lightbox__text" id="lightbox-text"></p>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,50 @@
+---
+// Curious Dictionary — desktop product case study.
+//
+// Product copy is written directly from the public repo
+// (github.com/chris-g37/curious-dictionary-desktop) — features, platform,
+// tech and shortcuts are only those actually present there.
+//
+// The primary image is an environmental laptop shot with the app's own
+// definition card composed inside a browser tab, so no extra window
+// chrome is wrapped around it here.
+import { Image } from "astro:assets";
+import { curiousDictionary as data } from "../../content/projects.js";
+import curiousDictionaryImg from "../../assets/images/curious-dictionary-desktop.webp";
+---
+
+<article id="curious-dictionary" class="project project--curious spotlight reveal" aria-labelledby="curious-title">
+  <header class="project__head">
+    <div class="project__head-meta">
+      <span class="project__num">{data.num}</span>
+      <p class="project__meta">{data.category}</p>
+    </div>
+    <h3 class="project__title" id="curious-title">{data.title}</h3>
+    <p class="project__heading">{data.heading}</p>
+  </header>
+
+  <div class="project__body project__body--split project__body--reversed">
+    <div class="project__prose">
+      {data.body.map((paragraph) => <p class="project__desc">{paragraph}</p>)}
+      <ul class="chip-row" aria-label="Built with">
+        {data.stack.map((s) => <li class="chip">{s}</li>)}
+      </ul>
+      <div class="project__links">
+        {data.links.map((link, i) => (
+          <a
+            href={link.href}
+            target="_blank"
+            rel="noopener"
+            class={i === 0 ? "link link--accent" : "link"}
+          >
+            {link.label}
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <figure class="project__shot project__shot--environmental">
+      <Image src={curiousDictionaryImg} alt="Curious Dictionary desktop app showing the search bar and definition card for the word 'routine' popped over a browser" loading="lazy" />
+    </figure>
+  </div>
+</article>

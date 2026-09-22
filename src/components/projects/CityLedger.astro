@@ -1,0 +1,72 @@
+---
+// Salem CityLedger — flagship business case study.
+//
+// Positioned as a Fetchmate product: I created it internally after
+// encountering the underlying municipal-invoice work through a client
+// engagement, so the system is a reusable capability, not commissioned
+// bespoke software. The underlying client organisation must stay
+// anonymous — the only permitted description is a generic one about a
+// Johannesburg property-management group.
+//
+// Visual character: structured, operational, data-oriented, precise.
+// The layout is a two-column brief-and-stats block, followed by a process
+// diagram and the primary UI screenshot. Copy lives in
+// ../../content/projects.js so the case study reads cleanly there
+// without hunting through visual markup.
+import { Image } from "astro:assets";
+import { cityLedger as data } from "../../content/projects.js";
+import screenshotImg from "../../assets/images/cityledger.jpg";
+---
+
+<article id="cityledger" class="project project--cityledger spotlight reveal" aria-labelledby="cityledger-title">
+  <header class="project__head">
+    <div class="project__head-meta">
+      <span class="project__num">{data.num}</span>
+      <p class="project__meta">{data.category}</p>
+    </div>
+    <h3 class="project__title" id="cityledger-title">{data.title}</h3>
+    <p class="project__intro">{data.intro}</p>
+  </header>
+
+  <div class="project__body project__body--split">
+    <div class="project__prose">
+      {data.body.map((paragraph) => <p class="project__desc">{paragraph}</p>)}
+      <p class="project__scale">{data.scaleLine}</p>
+      <p class="project__outcome"><span class="project__outcome-label">Outcome</span>{data.outcome}</p>
+    </div>
+
+    <ul class="stats" aria-label="Verified operational figures">
+      {data.stats.map((s) => (
+        <li class="stat">
+          <span class="stat__value">{s.value}</span>
+          <span class="stat__label">{s.label}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="project__capabilities" aria-label="Verified capabilities">
+    <p class="project__capabilities-label">Under the hood</p>
+    <ul class="capabilities">
+      {data.capabilities.map((c) => <li class="capability">{c}</li>)}
+    </ul>
+  </div>
+
+  <ol class="flow" aria-label="Processing flow: PDFs to reporting outputs">
+    {data.flow.map((f, i) => (
+      <li class="flow__step">
+        <span class="flow__num">{f.step}</span>
+        <span class="flow__label">{f.label}</span>
+        {i < data.flow.length - 1 && <span class="flow__arrow" aria-hidden="true">→</span>}
+      </li>
+    ))}
+  </ol>
+
+  <!-- The screenshot itself is an environmental laptop shot with the app's
+       own Chrome chrome baked into the composition, so no extra window
+       frame is wrapped around it here — that would just be a frame on a
+       frame. A soft border + subtle plate is enough to sit it in the card. -->
+  <figure class="project__shot">
+    <Image src={screenshotImg} alt="Salem CityLedger — creating a new municipal-invoice batch (Rates or Service Accounts) with an effective date" loading="lazy" />
+  </figure>
+</article>

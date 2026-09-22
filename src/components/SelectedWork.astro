@@ -1,0 +1,23 @@
+---
+// Selected Work — three bespoke project components share the section
+// wrapper (heading, intro, staggered reveal container). Each project owns
+// its own layout; copy lives in ../content/projects.js so metadata stays
+// editable without touching visual markup.
+import CityLedger from "./projects/CityLedger.astro";
+import CuriousDictionary from "./projects/CuriousDictionary.astro";
+import SixtyMD from "./projects/SixtyMD.astro";
+---
+
+<section id="work" class="section reveal">
+  <div class="container">
+    <p class="eyebrow">Selected work</p>
+    <h2 class="section__title">Selected work.</h2>
+    <p class="section__lead">Different problems. Same instinct: make the thing work better.</p>
+
+    <div class="projects" data-reveal-stagger>
+      <CityLedger />
+      <CuriousDictionary />
+      <SixtyMD />
+    </div>
+  </div>
+</section>

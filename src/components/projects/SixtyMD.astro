@@ -1,0 +1,42 @@
+---
+// 60MD — consumer product venture under Fetchmate Chief Technologies.
+//
+// TRANSPARENCY: my role is product direction, UX, service design, business
+// model and launch planning. The application itself was contracted to an
+// external developer. Copy here must not imply I personally wrote the app.
+//
+// The primary image is a composed shot with both phone frames already in
+// it, so no additional mockup framing is wrapped around it here.
+import { Image } from "astro:assets";
+import { sixtyMD as data } from "../../content/projects.js";
+import sixtyMDImg from "../../assets/images/60md.jpg";
+---
+
+<article id="60md" class="project project--60md spotlight reveal" aria-labelledby="sixtymd-title">
+  <header class="project__head">
+    <div class="project__head-meta">
+      <span class="project__num">{data.num}</span>
+      <p class="project__meta">{data.category}</p>
+    </div>
+    <h3 class="project__title" id="sixtymd-title">{data.title}</h3>
+    <p class="project__heading">{data.heading}</p>
+  </header>
+
+  <div class="project__body project__body--split">
+    <div class="project__prose">
+      {data.body.map((paragraph) => <p class="project__desc">{paragraph}</p>)}
+      <dl class="meta-list" aria-label="Project metadata">
+        {data.meta.map((m) => (
+          <div class="meta-list__row">
+            <dt class="meta-list__label">{m.label}</dt>
+            <dd class="meta-list__value">{m.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <figure class="project__shot project__shot--product">
+      <Image src={sixtyMDImg} alt="60MD app — two mobile screens showing the marketplace home with product categories and Top Deals, and the personal courier flow with 'Get A Quote' and 'Contact for Booking' actions" loading="lazy" />
+    </figure>
+  </div>
+</article>
