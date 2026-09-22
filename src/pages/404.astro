@@ -1,0 +1,33 @@
+---
+// Custom 404 — same shell as the main page (nav, background, footer)
+// so a visitor who lands here from a stale link still reads as being on
+// the site, not thrown out to a browser default page.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<BaseLayout title="Page not found — Chris Gandiko" description="This page doesn't exist. Head back to the homepage or start a conversation.">
+  <Nav />
+
+  <main>
+    <section class="section hero">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="hero__foreground">
+        <div class="container hero__inner">
+          <p class="eyebrow hero__eyebrow">404 · Not found</p>
+          <h1 class="hero__title">This one doesn't exist.</h1>
+          <p class="hero__lead">The link is either broken or the page has moved. From here you can head back to the top, or tell me what you were looking for and I'll dig it out.</p>
+          <div class="hero__actions">
+            <a href="/" class="btn btn--primary">Back to home →</a>
+            <a href="/#contact" class="btn btn--ghost glow-border">Start a conversation</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+
+  <script src="../scripts/main.js"></script>
+</BaseLayout>

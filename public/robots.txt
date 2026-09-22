@@ -1,0 +1,5 @@
+# Allow all crawlers; nothing here needs walling off.
+User-agent: *
+Allow: /
+
+Sitemap: https://chrisgandiko.vercel.app/sitemap.xml
